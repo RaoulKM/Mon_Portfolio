@@ -67,7 +67,19 @@ export function AdminForm({
       toast.success(state.message ?? successMessage);
       if (redirectTo) router.push(redirectTo);
       else router.refresh();
-    } else if (!state.fieldErrors) {
+    } else if (state.fieldErrors) {
+      const firstField = Object.keys(state.fieldErrors)[0];
+      const form = formRef.current;
+      const control = firstField
+        ? Array.from(form?.querySelectorAll<HTMLElement>("[name]") ?? []).find(
+            (element) =>
+              element.getAttribute("name") === firstField &&
+              !(element instanceof HTMLInputElement && element.type === "hidden"),
+          )
+        : undefined;
+      control?.focus();
+      control?.scrollIntoView({ behavior: "smooth", block: "center" });
+    } else {
       toast.error(state.message);
     }
   }, [state, redirectTo, router, successMessage]);
@@ -90,9 +102,11 @@ export function AdminForm({
     };
     sync();
     form.addEventListener("input", sync);
+    form.addEventListener("change", sync);
     const id = window.setInterval(sync, 300);
     return () => {
       form.removeEventListener("input", sync);
+      form.removeEventListener("change", sync);
       window.clearInterval(id);
     };
   }, [preview]);
@@ -104,7 +118,16 @@ export function AdminForm({
     <form ref={formRef} action={formAction} className="space-y-6">
       {children(fieldErrors)}
       {state && !state.ok && (
-        <p className="text-destructive text-sm">{state.message}</p>
+        <div className="text-destructive space-y-1 text-sm" role="alert" aria-live="polite">
+          <p>{state.message}</p>
+          {state.fieldErrors && Object.keys(state.fieldErrors).length > 0 && (
+            <ul className="list-inside list-disc text-xs">
+              {Object.entries(state.fieldErrors).map(([field, messages]) => (
+                <li key={field}><span className="font-medium">{field}</span>: {messages.join(" ")}</li>
+              ))}
+            </ul>
+          )}
+        </div>
       )}
       <div className="flex gap-3">
         <SubmitButton>{submitLabel}</SubmitButton>
@@ -115,7 +138,7 @@ export function AdminForm({
   if (!preview) return formEl;
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">
+    <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px] 2xl:grid-cols-[minmax(0,1fr)_440px] 2xl:gap-10">
       {formEl}
       <aside className="lg:order-last">
         <div className="lg:sticky lg:top-24">

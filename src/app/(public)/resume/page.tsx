@@ -47,10 +47,10 @@ export default async function ResumePage() {
               cvs.map((cv) => (
                 <div
                   key={cv.lang}
-                  className="border-border hover:border-accent/40 flex items-center justify-between gap-4 rounded-lg border px-5 py-4 transition-colors"
+                  className="border-border hover:border-accent/40 flex flex-col gap-3 rounded-lg border px-4 py-4 transition-colors sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-5"
                 >
                   <span className="text-sm font-medium">{cv.label}</span>
-                  <span className="flex items-center gap-1">
+                  <span className="flex flex-wrap items-center gap-1">
                     <a
                       href={cv.raw}
                       target="_blank"

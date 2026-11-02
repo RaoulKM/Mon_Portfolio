@@ -1,7 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
-import { runAction, type ActionResult } from "@/lib/admin/action";
+import { clearSubmittedOptionalFields, runAction, type ActionResult } from "@/lib/admin/action";
 import { makeDeleteAction, makeToggleAction } from "@/lib/admin/crud";
 import { skillFormSchema } from "@/lib/validation/admin";
 
@@ -22,7 +22,7 @@ export async function saveSkill(
     },
     async (data) =>
       id
-        ? prisma.skill.update({ where: { id }, data })
+        ? prisma.skill.update({ where: { id }, data: clearSubmittedOptionalFields(data, formData) })
         : prisma.skill.create({ data }),
   );
 }

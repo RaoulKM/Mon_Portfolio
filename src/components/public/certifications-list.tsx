@@ -17,9 +17,9 @@ export async function CertificationsList({ items }: { items: Certification[] }) 
         <Card key={c.id} className="flex flex-col p-6">
           <div className="flex items-start gap-3">
             <BadgeCheck className="text-accent mt-0.5 size-5 shrink-0" />
-            <div>
-              <h3 className="font-semibold">{c.name}</h3>
-              <p className="text-muted-foreground font-mono text-sm">{c.issuer}</p>
+            <div className="min-w-0">
+              <h3 className="break-words font-semibold">{c.name}</h3>
+              <p className="text-muted-foreground break-words font-mono text-sm">{c.issuer}</p>
               <p className="text-terminal-dim mt-0.5 font-mono text-xs">
                 {dateFmt.format(c.issueDate)}
                 {c.credentialId ? ` · ${c.credentialId}` : ""}

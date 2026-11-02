@@ -1,7 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
-import { runAction, type ActionResult } from "@/lib/admin/action";
+import { clearSubmittedOptionalFields, runAction, type ActionResult } from "@/lib/admin/action";
 import { profileFormSchema } from "@/lib/validation/admin";
 
 const REVALIDATE = ["/", "/about", "/contact", "/admin/profile"];
@@ -42,7 +42,7 @@ export async function saveProfile(
         return prisma.profile.update({
           where: { id: existing.id },
           data: {
-            ...data,
+            ...clearSubmittedOptionalFields(data, formData),
             socialLinks: {
               deleteMany: {},
               create: socialLinks,

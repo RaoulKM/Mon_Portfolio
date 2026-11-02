@@ -26,6 +26,29 @@ export const errResult = (
 });
 
 /**
+ * Prisma treats `undefined` as "leave unchanged". For an optional field that
+ * was submitted blank, turn the parsed `undefined` into `null` so edit forms
+ * can actually clear the stored value. Omitted form fields remain untouched.
+ */
+export function clearSubmittedOptionalFields<T extends Record<string, unknown>>(
+  data: T,
+  formData: FormData,
+): T {
+  const result = { ...data };
+  for (const [key, raw] of formData.entries()) {
+    if (
+      typeof raw === "string" &&
+      raw.trim() === "" &&
+      Object.prototype.hasOwnProperty.call(result, key) &&
+      result[key] === undefined
+    ) {
+      (result as Record<string, unknown>)[key] = null;
+    }
+  }
+  return result;
+}
+
+/**
  * Wrap a Server Action body with: permission check, Zod validation of the
  * submitted FormData, audit logging and path revalidation.
  */

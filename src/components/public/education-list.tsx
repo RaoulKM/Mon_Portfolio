@@ -11,13 +11,13 @@ export async function EducationList({ items }: { items: Education[] }) {
   return (
     <div className="space-y-4">
       {items.map((e) => (
-        <Card key={e.id} className="flex gap-4 p-6">
+        <Card key={e.id} className="flex min-w-0 gap-4 p-4 sm:p-6">
           <div className="bg-primary/10 text-primary flex size-11 shrink-0 items-center justify-center rounded-lg">
             <GraduationCap className="size-5" />
           </div>
-          <div>
-            <h3 className="font-semibold">{e.degree}</h3>
-            <p className="text-muted-foreground font-mono text-sm">
+          <div className="min-w-0">
+            <h3 className="break-words font-semibold">{e.degree}</h3>
+            <p className="text-muted-foreground break-words font-mono text-sm">
               {e.institution}
               {e.field ? ` · ${e.field}` : ""}
             </p>

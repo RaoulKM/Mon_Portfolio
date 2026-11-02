@@ -1,7 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
-import { runAction, type ActionResult } from "@/lib/admin/action";
+import { clearSubmittedOptionalFields, runAction, type ActionResult } from "@/lib/admin/action";
 import { makeDeleteAction, makeToggleAction } from "@/lib/admin/crud";
 import { experienceFormSchema } from "@/lib/validation/admin";
 
@@ -25,7 +25,7 @@ export async function saveExperience(
     },
     async (data) =>
       id
-        ? prisma.experience.update({ where: { id }, data })
+        ? prisma.experience.update({ where: { id }, data: clearSubmittedOptionalFields(data, formData) })
         : prisma.experience.create({ data }),
   );
 }

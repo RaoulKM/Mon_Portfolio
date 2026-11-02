@@ -1,7 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
-import { runAction, type ActionResult } from "@/lib/admin/action";
+import { clearSubmittedOptionalFields, runAction, type ActionResult } from "@/lib/admin/action";
 import { makeDeleteAction, makeToggleAction } from "@/lib/admin/crud";
 import { educationFormSchema } from "@/lib/validation/admin";
 
@@ -25,7 +25,7 @@ export async function saveEducation(
     },
     async (data) =>
       id
-        ? prisma.education.update({ where: { id }, data })
+        ? prisma.education.update({ where: { id }, data: clearSubmittedOptionalFields(data, formData) })
         : prisma.education.create({ data }),
   );
 }

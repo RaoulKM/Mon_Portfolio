@@ -57,6 +57,7 @@ export default async function AboutPage() {
             <SectionHeading
               eyebrow={t.about.eyebrow}
               title={profile?.headline ?? t.about.fallbackHeadline}
+              className="[&_h2]:break-words"
             />
 
             <div className="text-muted-foreground mt-6 flex flex-wrap gap-4 font-mono text-xs">
@@ -100,7 +101,7 @@ export default async function AboutPage() {
           {education.length > 0 && (
             <FadeUp>
               <div className="mt-16 max-w-3xl">
-                <div className="flex items-end justify-between">
+                <div className="flex flex-wrap items-end justify-between gap-3">
                   <h2 className="mono-eyebrow">{`// ${t.sections.academic}`}</h2>
                   <Button asChild variant="link" className="px-0 font-mono text-xs">
                     <Link href="/education">

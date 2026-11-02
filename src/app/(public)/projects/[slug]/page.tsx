@@ -94,10 +94,10 @@ export default async function ProjectDetailPage({
           </Link>
         </Button>
 
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+        <h1 className="break-words text-3xl font-bold tracking-tight sm:text-4xl">
           {project.title}
         </h1>
-        <p className="text-muted-foreground mt-3 text-lg text-pretty">
+        <p className="text-muted-foreground mt-3 break-words text-lg text-pretty">
           {project.shortDescription}
         </p>
 
@@ -197,11 +197,11 @@ export default async function ProjectDetailPage({
           </section>
         )}
 
-        <nav className="border-border mt-16 flex justify-between gap-4 border-t pt-6 text-sm">
+        <nav className="border-border mt-16 grid grid-cols-2 gap-4 border-t pt-6 text-sm">
           {prev ? (
             <Link
               href={`/projects/${prev.slug}`}
-              className="hover:text-primary inline-flex items-center gap-2"
+              className="hover:text-primary inline-flex min-w-0 items-start gap-2 break-words"
             >
               <ArrowLeft className="size-4" /> {prev.title}
             </Link>
@@ -211,7 +211,7 @@ export default async function ProjectDetailPage({
           {next ? (
             <Link
               href={`/projects/${next.slug}`}
-              className="hover:text-primary inline-flex items-center gap-2 text-right"
+              className="hover:text-primary inline-flex min-w-0 items-start justify-end gap-2 break-words text-right"
             >
               {next.title} <ArrowRight className="size-4" />
             </Link>

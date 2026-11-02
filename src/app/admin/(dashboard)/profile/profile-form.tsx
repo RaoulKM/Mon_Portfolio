@@ -14,17 +14,18 @@ import { ProfilePreview } from "@/components/admin/previews/profile-preview";
 import { saveProfile } from "./actions";
 
 type ProfileWithLinks = Profile & { socialLinks: SocialLink[] };
-type LinkRow = { platform: string; url: string; icon: string };
+type LinkRow = { id: string; platform: string; url: string; icon: string };
 
 export function ProfileForm({ profile }: { profile: ProfileWithLinks | null }) {
   const [links, setLinks] = React.useState<LinkRow[]>(
     profile?.socialLinks.map((s) => ({
+      id: `social-${s.id}`,
       platform: s.platform,
       url: s.url,
       icon: s.icon ?? s.platform.toLowerCase(),
     })) ?? [
-      { platform: "GitHub", url: "", icon: "github" },
-      { platform: "LinkedIn", url: "", icon: "linkedin" },
+      { id: "default-github", platform: "GitHub", url: "", icon: "github" },
+      { id: "default-linkedin", platform: "LinkedIn", url: "", icon: "linkedin" },
     ],
   );
 
@@ -154,33 +155,41 @@ export function ProfileForm({ profile }: { profile: ProfileWithLinks | null }) {
                 variant="outline"
                 size="sm"
                 onClick={() =>
-                  setLinks((l) => [...l, { platform: "", url: "", icon: "link" }])
+                  setLinks((l) => [
+                    ...l,
+                    { id: crypto.randomUUID(), platform: "", url: "", icon: "link" },
+                  ])
                 }
               >
                 <Plus /> Ajouter
               </Button>
             </div>
             <div className="space-y-2">
-              {links.map((link, i) => (
-                <div key={i} className="flex gap-2">
+              {links.map((link) => (
+                <div
+                  key={link.id}
+                  className="grid grid-cols-[auto_minmax(0,1fr)_auto] gap-2 sm:grid-cols-[auto_minmax(10rem,0.7fr)_minmax(0,1.5fr)_auto]"
+                >
                   <SocialIconPicker name="social_icon" defaultValue={link.icon} />
                   <input
                     name="social_platform"
                     defaultValue={link.platform}
                     placeholder="Plateforme"
-                    className="border-input bg-background/60 w-36 rounded-md border px-3 py-2 text-sm"
+                    aria-label="Plateforme du réseau social"
+                    className="border-input bg-background/60 w-full min-w-0 rounded-md border px-3 py-2 text-sm"
                   />
                   <input
                     name="social_url"
                     defaultValue={link.url}
                     placeholder="https://…"
-                    className="border-input bg-background/60 flex-1 rounded-md border px-3 py-2 font-mono text-xs"
+                    aria-label="URL du réseau social"
+                    className="border-input bg-background/60 col-span-2 min-w-0 rounded-md border px-3 py-2 font-mono text-xs sm:col-span-1"
                   />
                   <Button
                     type="button"
                     variant="ghost"
                     size="icon"
-                    onClick={() => setLinks((l) => l.filter((_, idx) => idx !== i))}
+                    onClick={() => setLinks((l) => l.filter((row) => row.id !== link.id))}
                   >
                     <X className="size-4" />
                   </Button>

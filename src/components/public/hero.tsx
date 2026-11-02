@@ -43,7 +43,7 @@ export function Hero({
         };
 
   return (
-    <Container className="py-16 sm:py-24">
+    <Container className="py-12 sm:py-20 lg:py-24">
       <div className="terminal-frame scanlines relative overflow-hidden p-1.5">
         {/* title bar */}
         <div className="border-border flex items-center gap-2 border-b px-4 py-2.5">
@@ -55,7 +55,7 @@ export function Hero({
           </span>
         </div>
 
-        <div className="grid items-center gap-10 p-6 sm:p-10 lg:grid-cols-[1.5fr_1fr]">
+        <div className="grid min-w-0 items-center gap-8 p-4 sm:gap-10 sm:p-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(16rem,1fr)] lg:p-10">
           <div>
             <motion.p
               {...fade(0.05)}
@@ -66,14 +66,14 @@ export function Hero({
 
             <motion.h1
               {...fade(0.12)}
-              className="mt-4 text-4xl font-extrabold tracking-tight text-balance sm:text-6xl"
+              className="mt-4 break-words text-4xl font-extrabold tracking-tight text-balance sm:text-6xl"
             >
               {name}
             </motion.h1>
 
             <motion.div
               {...fade(0.2)}
-              className="text-accent text-glow mt-3 font-mono text-lg sm:text-2xl"
+              className="text-accent text-glow mt-3 break-words font-mono text-base sm:text-2xl"
             >
               <span className="text-terminal-dim">&gt; </span>
               <Typewriter

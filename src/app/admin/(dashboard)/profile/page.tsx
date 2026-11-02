@@ -22,7 +22,7 @@ export default async function ProfileAdminPage() {
         title="Profil"
         description="Identité, bio, coordonnées et réseaux sociaux."
       />
-      <div className="max-w-5xl">
+      <div className="w-full max-w-[1760px]">
         <ProfileForm profile={profile} />
       </div>
     </>

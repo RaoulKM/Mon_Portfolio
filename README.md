@@ -151,18 +151,6 @@ prisma/                  # schema.prisma + seed.ts
 
 ## Phase 6 — Production
 
-### Tests
-
-```bash
-npm test            # Vitest — 33 tests unitaires (lib pures)
-npm run test:watch
-npm run test:e2e    # Playwright — parcours visiteur + garde admin + /api/health
-```
-
-`npm run test:e2e` démarre un serveur (`next dev`, ou `next start` si
-`E2E_START=1`) ; pointe `E2E_BASE_URL` sur un serveur déjà lancé pour l'éviter.
-Installe le navigateur une fois : `npx playwright install chromium`.
-
 ### Docker
 
 ```bash
@@ -178,8 +166,7 @@ docker compose up -d postgres    # base seule, app en `npm run dev`
 
 | Job | Étapes |
 | --- | --- |
-| **quality** | install · `prisma generate` · lint · typecheck · `npm test` · `next build` |
-| **e2e** | service PostgreSQL · `migrate deploy` · `db:seed` · `playwright install` · build · `test:e2e` |
+| **quality** | install · `prisma generate` · lint · typecheck · `next build` |
 | **docker** | `docker build` (cache GHA) |
 
 ### Déploiement

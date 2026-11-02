@@ -13,6 +13,8 @@ function FieldWrapper({
   hint,
   error,
   children,
+  hintId,
+  errorId,
 }: {
   label: string;
   name: string;
@@ -20,6 +22,8 @@ function FieldWrapper({
   hint?: string;
   error?: string[];
   children: React.ReactNode;
+  hintId?: string;
+  errorId?: string;
 }) {
   return (
     <div className="space-y-1.5">
@@ -28,10 +32,10 @@ function FieldWrapper({
       </label>
       {children}
       {hint && !error?.length && (
-        <p className="text-muted-foreground text-xs">{hint}</p>
+        <p id={hintId} className="text-muted-foreground text-xs">{hint}</p>
       )}
       {error?.map((e, i) => (
-        <p key={i} className="text-destructive text-xs">
+        <p id={i === 0 ? errorId : undefined} key={i} className="text-destructive text-xs">
           {e}
         </p>
       ))}
@@ -60,13 +64,15 @@ export function TextField({
 }: BaseProps &
   Omit<React.InputHTMLAttributes<HTMLInputElement>, "defaultValue" | "name">) {
   return (
-    <FieldWrapper label={label} name={name} required={required} hint={hint} error={error}>
+    <FieldWrapper label={label} name={name} required={required} hint={hint} error={error} hintId={`${name}-hint`} errorId={`${name}-error`}>
       <input
         id={name}
         name={name}
         type={type}
         required={required}
         defaultValue={defaultValue ?? undefined}
+        aria-invalid={Boolean(error?.length)}
+        aria-describedby={error?.length ? `${name}-error` : hint ? `${name}-hint` : undefined}
         className={inputCls}
         {...rest}
       />
@@ -84,13 +90,15 @@ export function TextareaField({
   rows = 5,
 }: BaseProps & { rows?: number }) {
   return (
-    <FieldWrapper label={label} name={name} required={required} hint={hint} error={error}>
+    <FieldWrapper label={label} name={name} required={required} hint={hint} error={error} hintId={`${name}-hint`} errorId={`${name}-error`}>
       <textarea
         id={name}
         name={name}
         rows={rows}
         required={required}
         defaultValue={defaultValue ?? undefined}
+        aria-invalid={Boolean(error?.length)}
+        aria-describedby={error?.length ? `${name}-error` : hint ? `${name}-hint` : undefined}
         className={cn(inputCls, "resize-y")}
       />
     </FieldWrapper>
@@ -107,12 +115,15 @@ export function SelectField({
   options,
 }: BaseProps & { options: { value: string; label: string }[] }) {
   return (
-    <FieldWrapper label={label} name={name} required={required} hint={hint} error={error}>
+    <FieldWrapper label={label} name={name} required={required} hint={hint} error={error} hintId={`${name}-hint`} errorId={`${name}-error`}>
       <select
         id={name}
         name={name}
+        required={required}
         defaultValue={defaultValue ?? options[0]?.value}
         className={inputCls}
+        aria-invalid={Boolean(error?.length)}
+        aria-describedby={error?.length ? `${name}-error` : hint ? `${name}-hint` : undefined}
       >
         {options.map((o) => (
           <option key={o.value} value={o.value}>

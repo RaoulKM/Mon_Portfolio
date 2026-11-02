@@ -1,7 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
-import { runAction, type ActionResult } from "@/lib/admin/action";
+import { clearSubmittedOptionalFields, runAction, type ActionResult } from "@/lib/admin/action";
 import { makeDeleteAction, makeToggleAction } from "@/lib/admin/crud";
 import { certificationFormSchema } from "@/lib/validation/admin";
 
@@ -25,7 +25,7 @@ export async function saveCertification(
     },
     async (data) =>
       id
-        ? prisma.certification.update({ where: { id }, data })
+        ? prisma.certification.update({ where: { id }, data: clearSubmittedOptionalFields(data, formData) })
         : prisma.certification.create({ data }),
   );
 }

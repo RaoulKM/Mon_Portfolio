@@ -60,7 +60,7 @@ export function Navbar({
           <span className="font-mono">{siteConfig.shortName}</span>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-1 lg:flex">
           {publicNav.map((node) =>
             node.children ? (
               <div key={node.href} className="group/dd relative">
@@ -138,7 +138,7 @@ export function Navbar({
             type="button"
             aria-label="Menu"
             aria-expanded={open}
-            className="border-border inline-flex size-9 items-center justify-center rounded-md border md:hidden"
+            className="border-border inline-flex size-9 items-center justify-center rounded-md border lg:hidden"
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <X className="size-4" /> : <Menu className="size-4" />}
@@ -153,7 +153,7 @@ export function Navbar({
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="border-border bg-background/95 overflow-hidden border-t backdrop-blur-xl md:hidden"
+            className="border-border bg-background/95 max-h-[calc(100dvh-4rem)] overflow-y-auto border-t backdrop-blur-xl lg:hidden"
           >
             <div className="px-4 py-2">
               {publicNav.map((node) => (

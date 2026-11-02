@@ -24,7 +24,7 @@ export default async function EditCertificationPage({
         title={certification.name}
         description="Modifier la certification."
       />
-      <div className="max-w-5xl">
+      <div className="w-full max-w-[1760px]">
         <CertificationForm certification={certification} />
       </div>
     </>

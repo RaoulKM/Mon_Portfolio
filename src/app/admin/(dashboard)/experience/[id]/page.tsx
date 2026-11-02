@@ -24,7 +24,7 @@ export default async function EditExperiencePage({
         title={`${experience.position} — ${experience.company}`}
         description="Modifier l'expérience."
       />
-      <div className="max-w-5xl">
+      <div className="w-full max-w-[1760px]">
         <ExperienceForm experience={experience} />
       </div>
     </>

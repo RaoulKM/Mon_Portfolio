@@ -24,7 +24,7 @@ export default async function DashboardLayout({
       <AdminSidebar unreadMessages={unreadMessages} />
       <div className="flex min-w-0 flex-1 flex-col">
         <AdminTopbar email={user.email} unreadMessages={unreadMessages} />
-        <main className="flex-1 p-4 md:p-8">{children}</main>
+        <main className="mx-auto w-full max-w-[1920px] flex-1 p-4 md:p-8 2xl:p-10">{children}</main>
       </div>
       <Toaster />
     </div>

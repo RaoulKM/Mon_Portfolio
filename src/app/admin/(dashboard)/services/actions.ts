@@ -1,7 +1,7 @@
 "use server";
 
 import { prisma } from "@/lib/prisma";
-import { runAction, type ActionResult } from "@/lib/admin/action";
+import { clearSubmittedOptionalFields, runAction, type ActionResult } from "@/lib/admin/action";
 import { makeDeleteAction, makeToggleAction } from "@/lib/admin/crud";
 import { serviceFormSchema } from "@/lib/validation/admin";
 
@@ -25,7 +25,7 @@ export async function saveService(
     },
     async (data) =>
       id
-        ? prisma.service.update({ where: { id }, data })
+        ? prisma.service.update({ where: { id }, data: clearSubmittedOptionalFields(data, formData) })
         : prisma.service.create({ data }),
   );
 }

@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 export function Container({ className, ...props }: React.ComponentProps<"div">) {
   return (
-    <div className={cn("mx-auto w-full max-w-6xl px-4", className)} {...props} />
+    <div className={cn("mx-auto w-full min-w-0 max-w-7xl px-4 sm:px-6 lg:px-8 2xl:max-w-[1440px]", className)} {...props} />
   );
 }
 

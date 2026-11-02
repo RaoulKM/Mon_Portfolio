@@ -53,7 +53,11 @@ export function ImageField({
 
   const value = multiple ? urls.join("\n") : (urls[0] ?? "");
 
-  const setOne = (next: string[]) => setUrls(multiple ? next : next.slice(-1));
+  const setOne = (update: (current: string[]) => string[]) =>
+    setUrls((current) => {
+      const next = update(current);
+      return multiple ? next : next.slice(-1);
+    });
 
   async function onFiles(list: FileList | File[]) {
     const files = Array.from(list);
@@ -61,7 +65,7 @@ export function ImageField({
     setBusy(true);
     try {
       const uploaded = await uploadFiles(multiple ? files : files.slice(0, 1));
-      setOne([...urls, ...uploaded]);
+      setOne((current) => [...current, ...uploaded]);
       toast.success(
         uploaded.length > 1 ? `${uploaded.length} fichiers ajoutés.` : "Fichier ajouté.",
       );
@@ -78,7 +82,7 @@ export function ImageField({
       toast.error("URL invalide.");
       return;
     }
-    setOne([...urls, u]);
+    setOne((current) => [...current, u]);
     setUrlDraft("");
     setShowUrl(false);
   }
@@ -115,7 +119,7 @@ export function ImageField({
               )}
               <button
                 type="button"
-                onClick={() => setUrls(urls.filter((_, idx) => idx !== i))}
+                onClick={() => setUrls((current) => current.filter((_, idx) => idx !== i))}
                 className="bg-background/80 absolute right-1 top-1 rounded p-0.5 opacity-0 backdrop-blur transition-opacity group-hover:opacity-100"
                 aria-label="Retirer"
               >

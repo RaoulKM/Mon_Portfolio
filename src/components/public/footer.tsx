@@ -56,7 +56,7 @@ export function Footer({
   return (
     <footer className="border-border relative mt-28 border-t">
       <div className="grid-bg pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_80%)]" />
-      <div className="relative mx-auto max-w-6xl px-4 py-14">
+      <div className="relative mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 lg:px-8 2xl:max-w-[1440px]">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.1fr]">
           {/* Brand */}
           <div>
@@ -139,7 +139,7 @@ export function Footer({
             {email && (
               <a
                 href={`mailto:${email}`}
-                className="text-muted-foreground hover:text-accent flex items-center gap-2 py-1 font-mono text-[13px] transition-colors"
+                className="text-muted-foreground hover:text-accent flex min-w-0 items-center gap-2 py-1 font-mono text-[13px] transition-colors break-all"
               >
                 <Mail className="size-3.5" /> {email}
               </a>
@@ -177,7 +177,7 @@ export function Footer({
             &quot;{f.thanks}&quot;
             <span className="animate-blink"> _</span>
           </p>
-          <div className="text-muted-foreground flex items-center gap-4 font-mono text-xs">
+          <div className="text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs">
             <span>
               © {year} {name}
             </span>
