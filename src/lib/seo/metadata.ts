@@ -36,7 +36,6 @@ export function pageMetadata({
       siteName: siteConfig.name,
       locale: "fr_FR",
       images: [{ url: ogImage, width: 1200, height: 630 }],
-      keywords,
     },
     twitter: {
       card: "summary_large_image",

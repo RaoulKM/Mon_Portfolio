@@ -54,14 +54,12 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       images: [{ url: seo.ogImage || "/opengraph-image", width: 1200, height: 630 }],
-      keywords: pageKeywords,
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
       images: [seo.ogImage || "/opengraph-image"],
-      keywords: pageKeywords,
     },
     robots: {
       index: true,

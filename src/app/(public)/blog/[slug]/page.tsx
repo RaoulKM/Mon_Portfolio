@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { PagePlaceholder } from "@/components/public/page-placeholder";
 import { getDictionary, getLocale, getI18n } from "@/i18n";
+import { pageMetadata } from "@/lib/seo/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = getDictionary(await getLocale());
