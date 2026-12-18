@@ -10,6 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
     path: "/blog",
     title: t.blogPage.title,
     description: t.blogPage.description,
+    image: "/og-blog", // Image Open Graph personnalisée pour le Blog
   });
 }
 

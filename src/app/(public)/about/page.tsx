@@ -31,6 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
     path: "/about",
     title: t.nav.about,
     description: t.about.metaDescription,
+    image: "/og-about", // Image Open Graph personnalisée pour la page About
   });
 }
 

@@ -19,6 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
     path: "/education",
     title: t.nav.education,
     description: t.educationPage.metaDescription,
+    image: "/og-education", // Image Open Graph personnalisée pour la Formation
   });
 }
 

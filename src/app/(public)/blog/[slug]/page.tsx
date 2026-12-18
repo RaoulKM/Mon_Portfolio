@@ -5,7 +5,11 @@ import { getDictionary, getLocale, getI18n } from "@/i18n";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = getDictionary(await getLocale());
-  return { title: t.blogPage.article };
+  return pageMetadata({
+    path: "/blog/[slug]",
+    title: t.blogPage.article,
+    image: "/og-blog-article", // Image Open Graph pour les articles de blog
+  });
 }
 
 export default async function ArticleDetailPage({

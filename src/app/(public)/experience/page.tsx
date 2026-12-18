@@ -15,6 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
     path: "/experience",
     title: t.nav.experience,
     description: t.experiencePage.metaDescription,
+    image: "/og-experience", // Image Open Graph personnalisée pour l'Expérience
   });
 }
 

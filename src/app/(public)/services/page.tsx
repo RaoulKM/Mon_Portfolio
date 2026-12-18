@@ -16,6 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
     path: "/services",
     title: t.nav.services,
     description: t.servicesPage.metaDescription,
+    image: "/og-services", // Image Open Graph personnalisée pour les Services
   });
 }
 

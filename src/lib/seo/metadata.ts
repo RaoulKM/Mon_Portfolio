@@ -9,6 +9,7 @@ export function pageMetadata({
   image,
   type = "website",
   noindex = false,
+  keywords,
 }: {
   path: string;
   title?: string;
@@ -16,6 +17,7 @@ export function pageMetadata({
   image?: string;
   type?: "website" | "article" | "profile";
   noindex?: boolean;
+  keywords?: string[];
 }): Metadata {
   const url = `${siteConfig.url}${path === "/" ? "" : path}`;
   const desc = description ?? siteConfig.description;
@@ -34,6 +36,7 @@ export function pageMetadata({
       siteName: siteConfig.name,
       locale: "fr_FR",
       images: [{ url: ogImage, width: 1200, height: 630 }],
+      keywords,
     },
     twitter: {
       card: "summary_large_image",

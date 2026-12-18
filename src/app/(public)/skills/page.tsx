@@ -15,6 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
     path: "/skills",
     title: t.nav.skills,
     description: t.skillsPage.metaDescription,
+    image: "/og-skills", // Image Open Graph personnalisée pour les Compétences
   });
 }
 

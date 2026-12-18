@@ -15,6 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
     path: "/certifications",
     title: t.certificationsPage.title,
     description: t.certificationsPage.metaDescription,
+    image: "/og-certifications", // Image Open Graph personnalisée pour les Certifications
   });
 }
 

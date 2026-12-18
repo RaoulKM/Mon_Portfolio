@@ -137,12 +137,12 @@ export function Footer({
               <MessageSquare className="size-3.5" /> {nav.contact}
             </Link>
             {email && (
-              <a
-                href={`mailto:${email}`}
+              <Link
+                href="/contact#contact-form"
                 className="text-muted-foreground hover:text-accent flex min-w-0 items-center gap-2 py-1 font-mono text-[13px] transition-colors break-all"
               >
                 <Mail className="size-3.5" /> {email}
-              </a>
+              </Link>
             )}
             {whatsappUrl && (
               <TrackedLink

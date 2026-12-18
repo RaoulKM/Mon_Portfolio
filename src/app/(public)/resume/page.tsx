@@ -14,6 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
     path: "/resume",
     title: t.common.cv,
     description: t.resumePage.metaDescription,
+    image: "/og-resume", // Image Open Graph personnalisée pour le CV/Resume
   });
 }
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { pageMetadata } from "@/lib/seo/metadata";
 import { Mail, MapPin } from "lucide-react";
@@ -19,6 +20,7 @@ export const metadata: Metadata = pageMetadata({
   title: "Contact",
   description:
     "Prise de contact pour un projet, une mission ou une collaboration.",
+  image: "/og-contact", // Image Open Graph personnalisée pour le Contact
 });
 
 export default async function ContactPage() {
@@ -48,9 +50,9 @@ export default async function ContactPage() {
               {profile?.email && (
                 <li className="flex items-center gap-3">
                   <Mail className="text-muted-foreground size-4" />
-                  <a href={`mailto:${profile.email}`} className="hover:underline">
+                  <Link href="/contact#contact-form" className="hover:underline">
                     {profile.email}
-                  </a>
+                  </Link>
                 </li>
               )}
               {profile?.location && (
@@ -97,7 +99,7 @@ export default async function ContactPage() {
             )}
           </div>
 
-          <div className="bg-card border-border rounded-xl border p-6 sm:p-8">
+          <div id="contact-form" className="bg-card border-border scroll-mt-24 rounded-xl border p-6 sm:p-8">
             <ContactForm t={t.contact} />
           </div>
         </Container>

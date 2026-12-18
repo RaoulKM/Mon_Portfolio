@@ -7,6 +7,9 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   locale: "fr-FR",
   defaultOgImage: "/og.png",
+  // Mots-clés SEO globaux (séparés par des virgules pour la compatibilité meta tag)
+  keywords:
+    "développeur full-stack, Next.js, Laravel, React, TypeScript, développement web, freelance, consulting, portfolio",
 } as const;
 
 /** Public navigation (spec §32) — a few links are grouped to declutter.

@@ -80,12 +80,9 @@ export default async function MessagesAdminPage({
                 <div>
                   <p className="font-medium">
                     {m.name}{" "}
-                    <a
-                      href={`mailto:${m.email}`}
-                      className="text-muted-foreground text-sm font-normal hover:underline"
-                    >
+                    <span className="text-muted-foreground text-sm font-normal">
                       &lt;{m.email}&gt;
-                    </a>
+                    </span>
                   </p>
                   {(m.company || m.subject) && (
                     <p className="text-muted-foreground text-xs">

@@ -28,6 +28,13 @@ export async function generateMetadata(): Promise<Metadata> {
     seo.defaultDescription || general.siteDescription || siteConfig.description;
   const sameAs = Object.values(social).filter(Boolean);
 
+  // Use per-page keywords if provided, otherwise fall back to global siteConfig keywords
+  const pageKeywords = seo.keywords;
+  const keywords =
+    pageKeywords?.length ? pageKeywords : siteConfig.keywords?.length
+      ? siteConfig.keywords
+      : undefined;
+
   return {
     metadataBase: new URL(siteConfig.url),
     title: { default: title, template: `%s — ${siteConfig.shortName}` },
@@ -35,7 +42,7 @@ export async function generateMetadata(): Promise<Metadata> {
     applicationName: name,
     authors: [{ name }],
     creator: name,
-    keywords: seo.keywords?.length ? seo.keywords : undefined,
+    keywords,
     manifest: "/manifest.webmanifest",
     alternates: { canonical: "/" },
     formatDetection: { telephone: false },
@@ -47,12 +54,14 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       images: [{ url: seo.ogImage || "/opengraph-image", width: 1200, height: 630 }],
+      keywords: pageKeywords,
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
       images: [seo.ogImage || "/opengraph-image"],
+      keywords: pageKeywords,
     },
     robots: {
       index: true,
